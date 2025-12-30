@@ -66,7 +66,7 @@ function App() {
       });
 
       if (response.data.success) {
-        showNotification('Feedback submitted successfully! 🎉', 'success');
+        showNotification('Feedback submitted successfully.', 'success');
         
         // Clear form fields
         setName('');
@@ -109,14 +109,14 @@ function App() {
   return (
     <div className="App">
       <div className="header">
-        <h1>📝 Student Feedback Tracker</h1>
-        <p>Share your thoughts and feedback with us</p>
+        <h1>Student Feedback Management System</h1>
+        <p>A Professional Platform for Academic Feedback Collection and Review</p>
       </div>
 
       <div className="container">
         {/* Feedback Submission Form */}
         <section className="feedback-form">
-          <h2 className="form-title">Submit Your Feedback</h2>
+          <h2 className="form-title">Submit Feedback</h2>
           
           {/* Notification Message */}
           {notification.message && (
@@ -127,24 +127,24 @@ function App() {
 
           <form onSubmit={handleSubmit}>
             <div className="form-group">
-              <label htmlFor="name">Your Name:</label>
+              <label htmlFor="name">Full Name:</label>
               <input
                 type="text"
                 id="name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="Enter your name"
+                placeholder="Enter full name"
                 disabled={submitting}
               />
             </div>
 
             <div className="form-group">
-              <label htmlFor="message">Your Feedback:</label>
+              <label htmlFor="message">Feedback Message:</label>
               <textarea
                 id="message"
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                placeholder="Share your thoughts, suggestions, or concerns..."
+                placeholder="Please provide your detailed feedback regarding the course, instruction, or learning experience..."
                 disabled={submitting}
               />
             </div>
@@ -162,15 +162,15 @@ function App() {
         {/* Feedback List Display */}
         <section className="feedback-list">
           <h2 className="list-title">
-            All Feedback
-            <span className="feedback-count">({feedbacks.length})</span>
+            Feedback Records
+            <span className="feedback-count">({feedbacks.length} entries)</span>
           </h2>
 
           {loading ? (
-            <div className="loading">Loading feedbacks...</div>
+            <div className="loading">Loading feedback records...</div>
           ) : feedbacks.length === 0 ? (
             <div className="no-feedback">
-              No feedback yet. Be the first to share your thoughts! 💭
+              No feedback submissions available at this time.
             </div>
           ) : (
             feedbacks.map((feedback) => (
